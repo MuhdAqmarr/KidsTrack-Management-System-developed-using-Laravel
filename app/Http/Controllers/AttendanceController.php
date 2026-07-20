@@ -523,10 +523,10 @@ class AttendanceController extends Controller
             $minute = date('i', $simulationTime);
             $currentTimeInt = (int)($hour . $minute);
             
-            $morningStart = (int)str_replace(':', '', $clock->morning_start);
-            $morningEnd = (int)str_replace(':', '', $clock->morning_end);
-            $eveningStart = (int)str_replace(':', '', $clock->evening_start);
-            $eveningEnd = (int)str_replace(':', '', $clock->evening_end);
+            $morningStart = (int) date('Hi', strtotime($clock->morning_start));
+            $morningEnd = (int) date('Hi', strtotime($clock->morning_end));
+            $eveningStart = (int) date('Hi', strtotime($clock->evening_start));
+            $eveningEnd = (int) date('Hi', strtotime($clock->evening_end));
             
             if ($currentTimeInt >= $morningStart && $currentTimeInt <= $morningEnd) {
                 return ['slot' => 'morning', 'type' => 'checkin', 'label' => 'Morning (Check-in)'];

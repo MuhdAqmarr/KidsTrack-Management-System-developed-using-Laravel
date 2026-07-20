@@ -555,10 +555,10 @@
             $eveningStart = date('H:i', strtotime($timerSetting->evening_start));
             $eveningEnd = date('H:i', strtotime($timerSetting->evening_end));
             
-            $morningStartInt = (int) str_replace(':', '', $timerSetting->morning_start);
-            $morningEndInt = (int) str_replace(':', '', $timerSetting->morning_end);
-            $eveningStartInt = (int) str_replace(':', '', $timerSetting->evening_start);
-            $eveningEndInt = (int) str_replace(':', '', $timerSetting->evening_end);
+            $morningStartInt = (int) date('Hi', strtotime($timerSetting->morning_start));
+            $morningEndInt = (int) date('Hi', strtotime($timerSetting->morning_end));
+            $eveningStartInt = (int) date('Hi', strtotime($timerSetting->evening_start));
+            $eveningEndInt = (int) date('Hi', strtotime($timerSetting->evening_end));
             $currentTimeInt = (int) $currentTime->format('Hi');
             
             if ($currentTimeInt >= $morningStartInt && $currentTimeInt <= $morningEndInt) {

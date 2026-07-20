@@ -145,7 +145,12 @@ class TimerSetting extends Model
 
     public static function saveAllTimers($settings)
     {
+        $validDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
         foreach ($settings as $dayName => $data) {
+            // Skip field bukan hari (contoh: _token dari request CSRF)
+            if (!in_array($dayName, $validDays)) {
+                continue;
+            }
             self::saveTimer($dayName, $data);
         }
         return true;

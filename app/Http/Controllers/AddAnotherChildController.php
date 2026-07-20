@@ -107,8 +107,8 @@ class AddAnotherChildController extends Controller
             
             if ($timerSetting) {
                 $currentTimeInt = (int) $now->format('Hi');
-                $eveningStartInt = (int) str_replace(':', '', $timerSetting->evening_start);
-                $eveningEndInt = (int) str_replace(':', '', $timerSetting->evening_end);
+                $eveningStartInt = (int) date('Hi', strtotime($timerSetting->evening_start));
+                $eveningEndInt = (int) date('Hi', strtotime($timerSetting->evening_end));
                 $checkoutStartTime = date('H:i', strtotime($timerSetting->evening_start));
                 $checkoutEndTime = date('H:i', strtotime($timerSetting->evening_end));
                 

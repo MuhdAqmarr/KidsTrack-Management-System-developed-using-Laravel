@@ -65,7 +65,9 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // Selaraskan dengan Carbon::now('Asia/Kuala_Lumpur') yang digunakan dalam
+    // controller — jika kekal UTC, paparan jam kiosk & slot API lari 8 jam.
+    'timezone' => env('APP_TIMEZONE', 'Asia/Kuala_Lumpur'),
 
     /*
     |--------------------------------------------------------------------------

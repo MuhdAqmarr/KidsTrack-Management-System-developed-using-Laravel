@@ -43,10 +43,10 @@ class QRScanController extends Controller
         $currentTime = Carbon::now('Asia/Kuala_Lumpur');
         $currentTimeInt = (int) $currentTime->format('Hi');
         
-        $morningStart = (int) str_replace(':', '', $timer->morning_start);
-        $morningEnd = (int) str_replace(':', '', $timer->morning_end);
-        $eveningStart = (int) str_replace(':', '', $timer->evening_start);
-        $eveningEnd = (int) str_replace(':', '', $timer->evening_end);
+        $morningStart = (int) date('Hi', strtotime($timer->morning_start));
+        $morningEnd = (int) date('Hi', strtotime($timer->morning_end));
+        $eveningStart = (int) date('Hi', strtotime($timer->evening_start));
+        $eveningEnd = (int) date('Hi', strtotime($timer->evening_end));
         
         if ($currentTimeInt >= $morningStart && $currentTimeInt <= $morningEnd) {
             return [
@@ -107,7 +107,7 @@ class QRScanController extends Controller
 
         $currentTime = Carbon::now('Asia/Kuala_Lumpur');
         $currentTimeInt = (int) $currentTime->format('Hi');
-        $morningEnd = (int) str_replace(':', '', $timer->morning_end);
+        $morningEnd = (int) date('Hi', strtotime($timer->morning_end));
         
         return $currentTimeInt > $morningEnd;
     }
@@ -121,7 +121,7 @@ class QRScanController extends Controller
 
         $currentTime = Carbon::now('Asia/Kuala_Lumpur');
         $currentTimeInt = (int) $currentTime->format('Hi');
-        $eveningEnd = (int) str_replace(':', '', $timer->evening_end);
+        $eveningEnd = (int) date('Hi', strtotime($timer->evening_end));
         
         return $currentTimeInt > $eveningEnd;
     }
@@ -137,12 +137,12 @@ class QRScanController extends Controller
         $currentTimeInt = (int) $currentTime->format('Hi');
         
         if ($slotType === 'checkin') {
-            $morningEnd = (int) str_replace(':', '', $timer->morning_end);
-            $graceEnd = $morningEnd + 15;
+            $morningEnd = (int) date('Hi', strtotime($timer->morning_end));
+            $graceEnd = (int) date('Hi', strtotime($timer->morning_end) + 15 * 60);
             return $currentTimeInt > $morningEnd && $currentTimeInt <= $graceEnd;
         } else {
-            $eveningEnd = (int) str_replace(':', '', $timer->evening_end);
-            $graceEnd = $eveningEnd + 15;
+            $eveningEnd = (int) date('Hi', strtotime($timer->evening_end));
+            $graceEnd = (int) date('Hi', strtotime($timer->evening_end) + 15 * 60);
             return $currentTimeInt > $eveningEnd && $currentTimeInt <= $graceEnd;
         }
     }
@@ -379,8 +379,8 @@ class QRScanController extends Controller
         $canCheckout = false;
         if ($timerSetting) {
             $currentTimeInt = (int) $now->format('Hi');
-            $eveningStartInt = (int) str_replace(':', '', $timerSetting->evening_start);
-            $eveningEndInt = (int) str_replace(':', '', $timerSetting->evening_end);
+            $eveningStartInt = (int) date('Hi', strtotime($timerSetting->evening_start));
+            $eveningEndInt = (int) date('Hi', strtotime($timerSetting->evening_end));
             
             if ($currentTimeInt >= $eveningStartInt) {
                 $canCheckout = true;
@@ -615,8 +615,8 @@ class QRScanController extends Controller
                 
                 if ($timer) {
                     $currentTimeInt = (int) $now->format('Hi');
-                    $eveningStartInt = (int) str_replace(':', '', $timer->evening_start);
-                    $eveningEndInt = (int) str_replace(':', '', $timer->evening_end);
+                    $eveningStartInt = (int) date('Hi', strtotime($timer->evening_start));
+                    $eveningEndInt = (int) date('Hi', strtotime($timer->evening_end));
                     
                     if (!($currentTimeInt >= $eveningStartInt && $currentTimeInt <= $eveningEndInt)) {
                         $isLateCheckout = true;
