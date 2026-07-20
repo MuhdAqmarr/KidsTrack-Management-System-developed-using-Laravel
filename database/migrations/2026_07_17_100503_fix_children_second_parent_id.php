@@ -9,6 +9,13 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Fix ini hanya untuk DB MySQL lama (second_parent_id pernah rujuk second_parents).
+        // Pada fresh install, 2026_06_13_110323 dah set FK second_parent_id -> parents dengan betul,
+        // dan sintaks UPDATE...JOIN di bawah adalah MySQL-only (fail atas SQLite).
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         // Step 1: Drop foreign key sedia ada (jika ada)
         Schema::table('children', function (Blueprint $table) {
             try {

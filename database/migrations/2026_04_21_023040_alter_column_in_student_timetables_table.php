@@ -6,6 +6,12 @@ return new class extends Migration
 {
  public function up(): void
  {
+ // SQLite tak support tambah foreign key pada table sedia ada —
+ // constraint ini hanya dipasang bila guna MySQL.
+ if (\Illuminate\Support\Facades\DB::getDriverName() !== 'mysql') {
+     return;
+ }
+
  Schema::table('student_timetables', function (Blueprint
 $table) {
  // First ensure the columns exist and are the right type

@@ -9,6 +9,12 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Duplicate migration — table ini dah dibuat oleh 2026_07_19_002054.
+        // Guard supaya fresh migrate tak crash "table already exists".
+        if (Schema::hasTable('simulation_clock')) {
+            return;
+        }
+
         Schema::create('simulation_clock', function (Blueprint $table) {
             $table->id();
             $table->dateTime('simulation_time');

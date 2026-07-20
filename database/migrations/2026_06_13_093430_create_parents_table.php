@@ -43,19 +43,12 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // CHILDREN
-        Schema::create('children', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('parent_id');
-            $table->string('name');
-            $table->string('photo')->nullable();
-            $table->timestamps();
-        });
+        // NOTE: children table dibuat dalam 2026_06_13_110323_create_children_table
+        // (stub asal di sini dibuang sebab conflict "table already exists" pada fresh migrate)
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('children');
         Schema::dropIfExists('guardians');
         Schema::dropIfExists('second_parents');
         Schema::dropIfExists('parents');
